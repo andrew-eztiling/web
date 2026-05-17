@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quality Tiling Solutions | Easy Tiling Auckland</title>
+  <meta name="description" content="Easy Tiling provides professional tiling services in Auckland. We partner with homeowners and developers to add long-term value to properties through precision craftsmanship.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --primary: #1A1A1B;
+      --secondary: #252526;
+      --accent: #044A42;
+      --accent-hover: #033630;
+      --light: #f5f5f5;
+      --white: #ffffff;
+      --text: #1A1A1B;
+      --text-light: #4a4a4b;
+      --text-white: #e0e0e0;
+      --gold: #D4AF37;
+      --gold-hover: #b89425;
+      --font-heading: 'Playfair Display', Georgia, serif;
+      --font-body: 'Montserrat', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font-body); color: var(--text); line-height: 1.6; }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+
+    /* ===== HEADER / NAV ===== */
+    .header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      background: rgba(26,26,27,0.95); backdrop-filter: blur(10px);
+      padding: 0 40px; height: 80px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .logo { height: 50px; display: flex; align-items: center; gap: 12px; }
+    .logo-img { height: 44px; width: auto; object-fit: contain; }
+    .logo-text { color: var(--white); font-family: var(--font-heading); font-size: 22px; font-weight: 600; letter-spacing: 1px; }
+    .logo-text span { color: var(--gold); }
+
+    .nav { display: flex; align-items: center; gap: 8px; }
+    .nav a {
+      color: var(--text-white); font-size: 14px; font-weight: 500; padding: 8px 16px;
+      letter-spacing: 0.5px; text-transform: uppercase; transition: color 0.3s;
+    }
+    .nav a:hover { color: var(--gold); }
+    .nav-dropdown { position: relative; }
+    .nav-dropdown > a::after { content: ' \25BE'; font-size: 10px; }
+    .nav-dropdown .dropdown {
+      display: none; position: absolute; top: 100%; left: 0;
+      background: var(--primary); min-width: 240px; padding: 8px 0;
+      border-radius: 4px; box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+    }
+    .nav-dropdown:hover .dropdown { display: block; }
+    .dropdown a {
+      display: block; padding: 10px 20px !important; font-size: 13px !important;
+      text-transform: none !important; white-space: nowrap;
+    }
+    .dropdown a:hover { background: rgba(212,175,55,0.15); }
+    .nav .contact-btn {
+      background: var(--gold); color: var(--white) !important; padding: 10px 24px;
+      border-radius: 4px; font-weight: 600; transition: background 0.3s;
+    }
+    .nav .contact-btn:hover { background: var(--gold-hover); }
+
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px; cursor: pointer;
+      background: none; border: none; padding: 8px;
+    }
+    .hamburger span { width: 26px; height: 2px; background: var(--white); transition: 0.3s; }
+
+    /* ===== HERO ===== */
+    .hero {
+      position: relative; min-height: 100vh; display: flex; align-items: center;
+      background: linear-gradient(135deg, rgba(26,26,27,0.88), rgba(4,74,66,0.75)),
+        url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1920&q=80') center/cover no-repeat;
+      padding: 120px 60px 80px;
+    }
+    .hero-content { max-width: 700px; }
+    .hero h1 {
+      font-family: var(--font-heading); font-size: clamp(40px, 5vw, 64px);
+      color: var(--white); font-weight: 700; line-height: 1.15; margin-bottom: 30px;
+    }
+    .hero h1 span { color: var(--gold); }
+    .hero-cta {
+      display: inline-block; background: var(--gold); color: var(--white);
+      padding: 16px 36px; font-weight: 700; font-size: 15px; letter-spacing: 1.5px;
+      text-transform: uppercase; border-radius: 4px; transition: all 0.3s;
+    }
+    .hero-cta:hover { background: var(--gold-hover); transform: translateY(-2px); }
+
+    /* ===== SECTIONS ===== */
+    section { padding: 100px 60px; }
+    .section-light { background: var(--light); }
+    .section-white { background: var(--white); }
+
+    .container { max-width: 1200px; margin: 0 auto; }
+
+    .section-title {
+      font-family: var(--font-heading); font-size: clamp(28px, 3vw, 42px);
+      font-weight: 600; margin-bottom: 24px; line-height: 1.3;
+    }
+    .section-title.center { text-align: center; }
+
+    /* ===== INTRO SPLIT ===== */
+    .intro-split {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+    }
+    .intro-split img {
+      width: 100%; height: 500px; object-fit: cover; border-radius: 8px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+    }
+    .intro-text p { color: var(--text-light); font-size: 16px; line-height: 1.8; margin-bottom: 20px; }
+    .intro-text .btn {
+      display: inline-block; background: var(--accent); color: var(--white);
+      padding: 14px 32px; font-weight: 600; font-size: 14px; letter-spacing: 1px;
+      text-transform: uppercase; border-radius: 4px; transition: all 0.3s; margin-top: 10px;
+    }
+    .intro-text .btn:hover { background: var(--accent-hover); }
+
+    /* ===== WHY US ===== */
+    .why-us-content {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+    }
+    .why-us-content img { width: 100%; height: 480px; object-fit: cover; border-radius: 8px; }
+    .why-us-text p { font-size: 16px; line-height: 1.8; margin-bottom: 16px; opacity: 0.9; }
+
+    /* ===== SERVICES GRID — 4 per row, 2 rows ===== */
+    .services-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 24px; margin-top: 50px;
+    }
+    .service-card {
+      position: relative; border-radius: 8px; overflow: hidden; height: 360px; cursor: pointer;
+    }
+    .service-card img {
+      width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease;
+    }
+    .service-card:hover img { transform: scale(1.08); }
+    .service-overlay {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: linear-gradient(transparent, rgba(4,74,66,0.95));
+      padding: 40px 24px 24px;
+    }
+    .service-overlay h3 {
+      font-family: var(--font-heading); font-size: 20px; color: var(--white); margin-bottom: 8px;
+    }
+    .service-overlay p { font-size: 13px; color: var(--text-white); opacity: 0.85; line-height: 1.6; }
+
+    /* ===== CUSTOM DESIGN CTA ===== */
+    .custom-cta {
+      position: relative; min-height: 450px; display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, rgba(26,26,27,0.9), rgba(4,74,66,0.8)),
+        url('https://images.unsplash.com/photo-1588854337236-6889d631faa8?w=1920&q=80') center/cover no-repeat;
+      text-align: center;
+    }
+    .custom-cta-content { max-width: 700px; }
+    .custom-cta h2 {
+      font-family: var(--font-heading); font-size: clamp(28px, 3vw, 40px);
+      color: var(--white); margin-bottom: 30px;
+    }
+    .custom-cta .btn-group { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .custom-cta .btn-gold {
+      background: var(--gold); color: var(--white); padding: 14px 32px;
+      font-weight: 600; font-size: 14px; letter-spacing: 1px; text-transform: uppercase;
+      border-radius: 4px; transition: all 0.3s;
+    }
+    .custom-cta .btn-gold:hover { background: var(--gold-hover); }
+    .custom-cta .btn-outline {
+      border: 2px solid var(--gold); color: var(--gold); padding: 12px 30px;
+      font-weight: 600; font-size: 14px; letter-spacing: 1px; text-transform: uppercase;
+      border-radius: 4px; transition: all 0.3s;
+    }
+    .custom-cta .btn-outline:hover { background: var(--gold); color: var(--white); }
+
+    /* ===== PORTFOLIO — horizontal scroll ===== */
+    .portfolio-wrapper { position: relative; margin-top: 40px; }
+    .portfolio-scroll {
+      display: flex; gap: 16px; overflow-x: auto; scroll-behavior: smooth;
+      padding-bottom: 16px; -ms-overflow-style: none; scrollbar-width: none;
+    }
+    .portfolio-scroll::-webkit-scrollbar { display: none; }
+    .portfolio-scroll img {
+      flex: 0 0 320px; height: 260px; object-fit: cover; border-radius: 8px;
+      transition: transform 0.4s; cursor: pointer;
+    }
+    .portfolio-scroll img:hover { transform: scale(1.03); }
+    .portfolio-nav {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      width: 48px; height: 48px; border-radius: 50%; border: none;
+      background: var(--gold); color: var(--white); font-size: 22px;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2); transition: background 0.3s; z-index: 2;
+    }
+    .portfolio-nav:hover { background: var(--gold-hover); }
+    .portfolio-nav.prev { left: -24px; }
+    .portfolio-nav.next { right: -24px; }
+
+    /* ===== ABOUT ===== */
+    .about-split {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+    }
+    .about-split img { width: 100%; height: 480px; object-fit: cover; border-radius: 8px; }
+    .about-text p { font-size: 16px; line-height: 1.8; margin-bottom: 16px; color: var(--text-light); }
+
+    /* ===== FAQ ===== */
+    .faq-section { max-width: 800px; margin: 0 auto; }
+    .faq-item { border-bottom: 1px solid rgba(0,0,0,0.1); padding: 24px 0; }
+    .faq-question {
+      font-family: var(--font-heading); font-size: 20px; font-weight: 600;
+      cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+    }
+    .faq-question::after { content: '+'; font-size: 24px; color: var(--gold); transition: 0.3s; }
+    .faq-item.active .faq-question::after { content: '\2212'; }
+    .faq-answer {
+      max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding 0.4s;
+      font-size: 15px; color: var(--text-light); line-height: 1.8;
+    }
+    .faq-item.active .faq-answer { max-height: 200px; padding-top: 16px; }
+
+    /* ===== CONTACT CTA ===== */
+    .contact-section {
+      display: grid; grid-template-columns: 1fr 1fr; min-height: 400px;
+    }
+    .contact-image {
+      background: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=960&q=80') center/cover no-repeat;
+    }
+    .contact-info {
+      background: var(--primary); color: var(--white); padding: 60px;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .contact-info h2 { font-family: var(--font-heading); font-size: 32px; margin-bottom: 30px; }
+    .contact-info a {
+      display: block; color: var(--gold); font-size: 18px; margin-bottom: 12px; transition: opacity 0.3s;
+    }
+    .contact-info a:hover { opacity: 0.8; }
+    .contact-info .address { color: var(--text-white); opacity: 0.7; margin-top: 16px; font-size: 15px; line-height: 1.8; }
+
+    /* ===== FOOTER ===== */
+    .footer { background: var(--secondary); color: var(--text-white); padding: 60px 60px 30px; }
+    .footer-grid {
+      display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 40px; max-width: 1200px; margin: 0 auto;
+    }
+    .footer-brand .logo-text { font-size: 20px; margin-bottom: 16px; display: block; }
+    .footer h4 {
+      font-family: var(--font-heading); font-size: 16px; color: var(--gold);
+      margin-bottom: 20px; text-transform: uppercase; letter-spacing: 1px;
+    }
+    .footer ul { list-style: none; }
+    .footer ul li { margin-bottom: 10px; }
+    .footer ul a { color: var(--text-white); opacity: 0.7; font-size: 14px; transition: all 0.3s; }
+    .footer ul a:hover { opacity: 1; color: var(--gold); }
+    .footer-bottom {
+      max-width: 1200px; margin: 40px auto 0; padding-top: 24px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 13px; opacity: 0.6;
+    }
+
+    /* ===== MOBILE MENU ===== */
+    .mobile-menu {
+      display: none; position: fixed; top: 80px; left: 0; right: 0; bottom: 0;
+      background: var(--primary); padding: 40px; z-index: 999; overflow-y: auto;
+    }
+    .mobile-menu.active { display: block; }
+    .mobile-menu a {
+      display: block; color: var(--white); font-size: 16px; padding: 14px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08); text-transform: uppercase;
+      letter-spacing: 1px; font-weight: 500;
+    }
+    .mobile-menu a:hover { color: var(--gold); }
+    .mobile-menu .sub-link { padding-left: 20px; font-size: 14px; text-transform: none; }
+
+    @media (max-width: 1100px) {
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 960px) {
+      .nav { display: none; }
+      .hamburger { display: flex; }
+      .header { padding: 0 24px; }
+      section { padding: 60px 24px; }
+      .hero { padding: 100px 24px 60px; }
+      .intro-split, .why-us-content, .about-split, .contact-section { grid-template-columns: 1fr; }
+      .intro-split img, .why-us-content img, .about-split img { height: 320px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .contact-image { min-height: 250px; }
+      .footer { padding: 40px 24px 20px; }
+      .portfolio-nav { display: none; }
+    }
+    @media (max-width: 600px) {
+      .services-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+      .portfolio-scroll img { flex: 0 0 280px; height: 220px; }
+    }
+
+    /* Animations */
+    .fade-in {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <a href="/" class="logo">
+      <img src="logo.png" alt="Easy Tiling Logo" class="logo-img">
+      <div class="logo-text"><span>Easy</span> Tiling</div>
+    </a>
+    <nav class="nav">
+      <a href="/">Home</a>
+      <div class="nav-dropdown">
+        <a href="#">Services</a>
+        <div class="dropdown">
+          <a href="/residential-tiling">Residential Tiling</a>
+          <a href="/commercial-tiling">Commercial Tiling</a>
+          <a href="/waterproofing-solutions">Waterproofing Solutions</a>
+          <a href="/underfloor-heating">Underfloor Heating</a>
+          <a href="/custom-design-and-installation">Custom Design &amp; Installation</a>
+          <a href="/expert-consultation-and-advice">Expert Consultation &amp; Advice</a>
+          <a href="/bathroom-tiling">Bathroom Tiling</a>
+          <a href="/floor-tiling">Floor Tiling</a>
+          <a href="/outdoor-tiling">Outdoor Tiling</a>
+          <a href="/kitchen-splashback">Kitchen Splashback</a>
+        </div>
+      </div>
+      <a href="/projects">Projects</a>
+      <div class="nav-dropdown">
+        <a href="#">About</a>
+        <div class="dropdown">
+          <a href="/about">About</a>
+          <a href="/testimonials">Testimonials</a>
+          <a href="/tile-supply">Tile Supply</a>
+          <a href="/careers">Careers</a>
+        </div>
+      </div>
+      <a href="/blogs">Blogs</a>
+      <a href="/contact" class="contact-btn">Contact</a>
+    </nav>
+    <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="/">Home</a>
+    <a href="/residential-tiling" class="sub-link">Residential Tiling</a>
+    <a href="/commercial-tiling" class="sub-link">Commercial Tiling</a>
+    <a href="/waterproofing-solutions" class="sub-link">Waterproofing Solutions</a>
+    <a href="/underfloor-heating" class="sub-link">Underfloor Heating</a>
+    <a href="/bathroom-tiling" class="sub-link">Bathroom Tiling</a>
+    <a href="/floor-tiling" class="sub-link">Floor Tiling</a>
+    <a href="/outdoor-tiling" class="sub-link">Outdoor Tiling</a>
+    <a href="/kitchen-splashback" class="sub-link">Kitchen Splashback</a>
+    <a href="/projects">Projects</a>
+    <a href="/about">About</a>
+    <a href="/testimonials">Testimonials</a>
+    <a href="/tile-supply">Tile Supply</a>
+    <a href="/careers">Careers</a>
+    <a href="/blogs">Blogs</a>
+    <a href="/contact">Contact</a>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content fade-in">
+      <h1>Reliable <span>Tiling</span> Solutions for Auckland Properties</h1>
+      <p style="color: var(--white); font-size: 18px; margin-bottom: 30px; opacity: 0.9; line-height: 1.6;">We partner with you to enhance your property's value through meticulous surface installation and technical expertise.</p>
+      <a href="/contact" class="hero-cta">Discuss Your Project</a>
+    </div>
+  </section>
+
+  <!-- INTRO -->
+  <section class="section-white">
+    <div class="container">
+      <div class="intro-split">
+        <div class="intro-text fade-in">
+          <p>Whether you are managing a new build or a renovation, the quality of your tiling is a direct investment in your property’s longevity and market value. Our team provides the technical precision required for precise results, working as a reliable partner to ensure your vision is realized with integrity.</p>
+          <p>We work with <strong>homeowners and commercial developers</strong> across Auckland to deliver surfaces that stand the test of time.</p>
+          <a href="/contact" class="btn">Enquire Today</a>
+        </div>
+        <img src="https://images.unsplash.com/photo-1588854337236-6889d631faa8?w=800&q=80" alt="Professional tiling project" class="fade-in">
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section class="section-light">
+    <div class="container">
+      <div class="why-us-content">
+        <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=800&q=80" alt="Quality tiling finish" class="fade-in">
+        <div class="fade-in">
+          <h2 class="section-title">A Partnership Built on Trust</h2>
+          <p>At Easy Tiling, we understand that our work is a permanent feature of your property. That is why we adhere to the highest technical standards and use only proven materials. Our approach is centered on clear communication and transparency, ensuring that every project is completed to your exact specifications.</p>
+          <p>We believe in building lasting relationships with our clients through consistent performance and accountability. When you choose Easy Tiling, you are choosing a partner dedicated to preserving the integrity and value of your space.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES — 4x2 grid, 8 cards -->
+  <section class="section-white">
+    <div class="container">
+      <h2 class="section-title center fade-in">Our Services</h2>
+      <div class="services-grid">
+
+        <div class="service-card fade-in">
+          <img src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=700&q=80" alt="Residential Tiling">
+          <div class="service-overlay">
+            <h3>Residential Tiling</h3>
+            <p>Enhancing the aesthetic and functional value of your home with durable, expertly installed surfaces.</p>
+          </div>
+        </div>
+
+        <div class="service-card fade-in">
+          <img src="https://images.unsplash.com/photo-1604709177225-055f99402ea3?w=700&q=80" alt="Commercial Tiling">
+          <div class="service-overlay">
+            <h3>Commercial Tiling</h3>
+            <p>High-performance tiling solutions for commercial environments that require both durability and professional finish.</p>
+          </div>
+        </div>
+
+        <div class="service-card fade-in">
+          <img src="https://images.unsplash.com/photo-1620626011761-996317b8d101?w=700&q=80" alt="Waterproofing Solutions">
+          <div class="service-overlay">
+            <h3>Waterproofing Solutions</h3>
+            <p>Critical moisture protection using industry-standard materials to safeguard your property’s structural integrity.</p>
+          </div>
+        </div>
+
+        <div class="service-card fade-in">
+          <img src="https://images.unsplash.com/photo-1585128903994-9788298932a4?w=700&q=80" alt="Underfloor Heating">
+          <div class="service-overlay">
+            <h3>Underfloor Heating</h3>
+            <p>Technical installation of heating systems that provide efficient thermal comfort and increased property appeal.</p>
+          </div>
+        </div>
+
+        <div class="service-card fade-in">
+          <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=700&q=80" alt="Bathroom Tiling">
+          <div class="service-overlay">
+            <h3>Bathroom Tiling</h3>
+            <p>Specialized bathroom installations focusing on precision, hygiene, and long-term moisture resistance.</p>
+          </div>
+        </div>
+
+        <div class="service-card fade-in">
+          <img src="https://images.unsplash.com/photo-1600566753376-12c8ab7c17a3?w=700&q=80" alt="Floor Tiling">
+          <div class="service-overlay">
+            <h3>Floor Tiling</h3>
+            <p>Level, durable floor installations using premium materials suited for heavy traffic and aesthetic impact.</p>
+          </div>
+        </div>
+
+        <div class="service-card fade-in">
+          <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=700&q=80" alt="Outdoor Tiling and Swimming Pools">
+          <div class="service-overlay">
+            <h3>Outdoor & Pool Tiling</h3>
+            <p>Specialized installation for swimming pools, stone walkways, and terracotta surfaces, engineered for durability in exterior environments.</p>
+          </div>
+        </div>
+
+        <div class="service-card fade-in">
+          <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=700&q=80" alt="Kitchen Splashback">
+          <div class="service-overlay">
+            <h3>Kitchen Splashback</h3>
+            <p>Precision-fitted splashbacks that protect surfaces and add a refined finish to your kitchen environment.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- PORTFOLIO — horizontal scroll -->
+  <section class="section-light">
+    <div class="container">
+      <h2 class="section-title center fade-in">Our Portfolio</h2>
+      <div class="portfolio-wrapper fade-in">
+        <button class="portfolio-nav prev" onclick="scrollPortfolio(-1)" aria-label="Scroll left">&#8249;</button>
+        <button class="portfolio-nav next" onclick="scrollPortfolio(1)" aria-label="Scroll right">&#8250;</button>
+        <div class="portfolio-scroll" id="portfolioScroll">
+          <img src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=600&q=80" alt="Tiling project 1">
+          <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=600&q=80" alt="Tiling project 2">
+          <img src="https://images.unsplash.com/photo-1600566753376-12c8ab7c17a3?w=600&q=80" alt="Tiling project 3">
+          <img src="https://images.unsplash.com/photo-1588854337236-6889d631faa8?w=600&q=80" alt="Tiling project 4">
+          <img src="https://images.unsplash.com/photo-1604709177225-055f99402ea3?w=600&q=80" alt="Tiling project 5">
+          <img src="https://images.unsplash.com/photo-1620626011761-996317b8d101?w=600&q=80" alt="Tiling project 6">
+          <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=600&q=80" alt="Tiling project 7">
+          <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600&q=80" alt="Tiling project 8">
+          <img src="https://images.unsplash.com/photo-1585128903994-9788298932a4?w=600&q=80" alt="Tiling project 9">
+          <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600&q=80" alt="Tiling project 10">
+          <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=600&q=80" alt="Tiling project 11">
+          <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=600&q=80" alt="Tiling project 12">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section-white">
+    <div class="container">
+      <div class="about-split">
+        <div class="fade-in">
+          <h2 class="section-title">Who Is Easy Tiling?</h2>
+          <div class="about-text">
+            <p>Easy Tiling is an Auckland-based team of surface specialists committed to technical excellence and professional integrity. With extensive industry experience, we have established a reputation for delivering reliable, high-quality results across both residential and commercial sectors.</p>
+            <p>Our focus is on precision craftsmanship and durable installation. We operate with a partnership mindset, working closely with property owners, architects, and builders to ensure that every surface meets the highest structural and aesthetic standards.</p>
+            <p>We invite you to experience a professional approach to tiling—built on trust, expertise, and long-term value.</p>
+          </div>
+        </div>
+        <img src="https://images.unsplash.com/photo-1600607687644-c7171b42498f?w=800&q=80" alt="Professional tiling craftsmanship" class="fade-in">
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section-light">
+    <div class="container">
+      <h2 class="section-title center fade-in">Frequently Asked Questions</h2>
+      <div class="faq-section fade-in">
+        <div class="faq-item active">
+          <div class="faq-question" onclick="toggleFaq(this)">Do you handle minor tiling installations?</div>
+          <div class="faq-answer">Yes. We provide the same level of technical precision and care to smaller installations, such as kitchen splashbacks or single-room floors, as we do for larger commercial projects.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">How long should I expect the installation to last?</div>
+          <div class="faq-answer">When installed correctly using premium materials, a tiled surface should last for several decades. We focus on proper substrate preparation and adhesive selection to ensure maximum longevity for your property.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">How is the project cost determined?</div>
+          <div class="faq-answer">Project costs are calculated based on surface area, material complexity, and site preparation requirements. We provide detailed, transparent quotes to ensure there are no unforeseen costs during the project.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT CTA -->
+  <div class="contact-section">
+    <div class="contact-image"></div>
+    <div class="contact-info fade-in">
+      <h2>Partner with Professional Tilers in Auckland</h2>
+      <p style="opacity: 0.7; margin-bottom: 24px;">Contact us to discuss your property requirements.</p>
+      <a href="tel:02102345678">021 234 5678</a>
+      <a href="mailto:info@easytiling.co.nz">info@easytiling.co.nz</a>
+      <div class="address">Auckland, New Zealand</div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+          <img src="logo.png" alt="Easy Tiling Logo" style="height: 40px; width: auto; object-fit: contain;">
+          <span class="logo-text" style="font-family:var(--font-heading); font-size: 20px;"><span style="color:var(--gold)">Easy</span> Tiling</span>
+        </div>
+        <p style="opacity: 0.6; font-size: 14px; line-height: 1.7; margin-top: 8px;">Professional tiling solutions for Auckland properties. Precision craftsmanship with a focus on long-term value.</p>
+      </div>
+      <div>
+        <h4>Hours</h4>
+        <p style="opacity: 0.7; font-size: 14px; line-height: 2;">Monday – Friday<br>7am – 5pm</p>
+      </div>
+      <div>
+        <h4>Site Links</h4>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/testimonials">Testimonials</a></li>
+          <li><a href="/careers">Careers</a></li>
+          <li><a href="/tile-supply">Tile Supply</a></li>
+          <li><a href="/contact">Contact</a></li>
+          <li><a href="/privacy-policy">Privacy Policy</a></li>
+          <li><a href="/blogs">Blogs</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Popular Links</h4>
+        <ul>
+          <li><a href="/commercial-tiling">Commercial Tiling</a></li>
+          <li><a href="/bathroom-tiling">Bathroom Tiling</a></li>
+          <li><a href="/floor-tiling">Floor Tiling</a></li>
+          <li><a href="/outdoor-tiling">Outdoor Tiling</a></li>
+          <li><a href="/kitchen-splashback">Kitchen Splashback</a></li>
+          <li><a href="/waterproofing-solutions">Waterproofing</a></li>
+          <li><a href="/residential-tiling">Residential Tiling</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2025 Easy Tiling. All rights reserved.</span>
+      <span>easytiling.co.nz</span>
+    </div>
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById('mobileMenu').classList.toggle('active');
+    }
+
+    function toggleFaq(el) {
+      const item = el.parentElement;
+      const wasActive = item.classList.contains('active');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+      if (!wasActive) item.classList.add('active');
+    }
+
+    function scrollPortfolio(dir) {
+      const el = document.getElementById('portfolioScroll');
+      el.scrollBy({ left: dir * 340, behavior: 'smooth' });
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
