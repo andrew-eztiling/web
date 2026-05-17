@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Residential Tiling | Family-Ready Spaces | Easy Tiling</title>
+  <meta name="description" content="Create beautiful, durable, and family-ready spaces with Easy Tiling. Stress-free residential tiling services in Auckland focused on quality made simple.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --primary: #1A1A1B;
+      --secondary: #252526;
+      --accent: #044A42;
+      --accent-hover: #033630;
+      --light: #f5f5f5;
+      --white: #ffffff;
+      --text: #1A1A1B;
+      --text-light: #4a4a4b;
+      --text-white: #e0e0e0;
+      --gold: #D4AF37;
+      --gold-hover: #b89425;
+      --font-heading: 'Playfair Display', Georgia, serif;
+      --font-body: 'Montserrat', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font-body); color: var(--text); line-height: 1.6; }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+
+    /* ===== HEADER / NAV ===== */
+    .header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      background: rgba(26,26,27,0.95); backdrop-filter: blur(10px);
+      padding: 0 40px; height: 80px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .logo { height: 50px; display: flex; align-items: center; gap: 12px; }
+    .logo-img { height: 44px; width: auto; object-fit: contain; }
+    .logo-text { color: var(--white); font-family: var(--font-heading); font-size: 22px; font-weight: 600; letter-spacing: 1px; }
+    .logo-text span { color: var(--gold); }
+
+    .nav { display: flex; align-items: center; gap: 8px; }
+    .nav a {
+      color: var(--text-white); font-size: 14px; font-weight: 500; padding: 8px 16px;
+      letter-spacing: 0.5px; text-transform: uppercase; transition: color 0.3s;
+    }
+    .nav a:hover { color: var(--gold); }
+    .nav-dropdown { position: relative; }
+    .nav-dropdown > a::after { content: ' \25BE'; font-size: 10px; }
+    .nav-dropdown .dropdown {
+      display: none; position: absolute; top: 100%; left: 0;
+      background: var(--primary); min-width: 240px; padding: 8px 0;
+      border-radius: 4px; box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+    }
+    .nav-dropdown:hover .dropdown { display: block; }
+    .dropdown a {
+      display: block; padding: 10px 20px !important; font-size: 13px !important;
+      text-transform: none !important; white-space: nowrap;
+    }
+    .dropdown a:hover { background: rgba(212,175,55,0.15); }
+    .nav .contact-btn {
+      background: var(--gold); color: var(--white) !important; padding: 10px 24px;
+      border-radius: 4px; font-weight: 600; transition: background 0.3s;
+    }
+    .nav .contact-btn:hover { background: var(--gold-hover); }
+
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px; cursor: pointer;
+      background: none; border: none; padding: 8px;
+    }
+    .hamburger span { width: 26px; height: 2px; background: var(--white); transition: 0.3s; }
+
+    /* ===== HERO ===== */
+    .hero {
+      position: relative; min-height: 70vh; display: flex; align-items: center;
+      background: linear-gradient(135deg, rgba(26,26,27,0.8), rgba(4,74,66,0.6)),
+        url('https://images.unsplash.com/photo-1516455590571-18256e5bb9ff?w=1920&q=80') center/cover no-repeat;
+      padding: 120px 60px 80px;
+    }
+    .hero-content { max-width: 700px; }
+    .hero h1 {
+      font-family: var(--font-heading); font-size: clamp(40px, 5vw, 64px);
+      color: var(--white); font-weight: 700; line-height: 1.15; margin-bottom: 30px;
+    }
+    .hero h1 span { color: var(--gold); }
+    .hero-cta {
+      display: inline-block; background: var(--gold); color: var(--white);
+      padding: 16px 36px; font-weight: 700; font-size: 15px; letter-spacing: 1.5px;
+      text-transform: uppercase; border-radius: 4px; transition: all 0.3s;
+    }
+    .hero-cta:hover { background: var(--gold-hover); transform: translateY(-2px); }
+
+    /* ===== SECTIONS ===== */
+    section { padding: 100px 60px; }
+    .section-light { background: var(--light); }
+    .section-white { background: var(--white); }
+
+    .container { max-width: 1200px; margin: 0 auto; }
+
+    .section-title {
+      font-family: var(--font-heading); font-size: clamp(28px, 3vw, 42px);
+      font-weight: 600; margin-bottom: 24px; line-height: 1.3;
+    }
+    .section-title.center { text-align: center; }
+
+    /* ===== CONTENT SPLIT ===== */
+    .content-split {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+    }
+    .content-split img {
+      width: 100%; height: 500px; object-fit: cover; border-radius: 8px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+    }
+    .content-text p { color: var(--text-light); font-size: 16px; line-height: 1.8; margin-bottom: 20px; }
+    .content-text ul { list-style: none; margin-bottom: 20px; }
+    .content-text ul li { position: relative; padding-left: 30px; margin-bottom: 12px; color: var(--text-light); }
+    .content-text ul li::before { content: '✓'; position: absolute; left: 0; color: var(--gold); font-weight: bold; }
+
+    /* ===== FOOTER ===== */
+    .footer { background: var(--secondary); color: var(--text-white); padding: 60px 60px 30px; }
+    .footer-grid {
+      display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 40px; max-width: 1200px; margin: 0 auto;
+    }
+    .footer-brand .logo-text { font-size: 20px; margin-bottom: 16px; display: block; }
+    .footer h4 {
+      font-family: var(--font-heading); font-size: 16px; color: var(--gold);
+      margin-bottom: 20px; text-transform: uppercase; letter-spacing: 1px;
+    }
+    .footer ul { list-style: none; }
+    .footer ul li { margin-bottom: 10px; }
+    .footer ul a { color: var(--text-white); opacity: 0.7; font-size: 14px; transition: all 0.3s; }
+    .footer ul a:hover { opacity: 1; color: var(--gold); }
+    .footer-bottom {
+      max-width: 1200px; margin: 40px auto 0; padding-top: 24px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 13px; opacity: 0.6;
+    }
+
+    /* ===== MOBILE MENU ===== */
+    .mobile-menu {
+      display: none; position: fixed; top: 80px; left: 0; right: 0; bottom: 0;
+      background: var(--primary); padding: 40px; z-index: 999; overflow-y: auto;
+    }
+    .mobile-menu.active { display: block; }
+    .mobile-menu a {
+      display: block; color: var(--white); font-size: 16px; padding: 14px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08); text-transform: uppercase;
+      letter-spacing: 1px; font-weight: 500;
+    }
+    .mobile-menu a:hover { color: var(--gold); }
+    .mobile-menu .sub-link { padding-left: 20px; font-size: 14px; text-transform: none; }
+
+    @media (max-width: 960px) {
+      .nav { display: none; }
+      .hamburger { display: flex; }
+      .header { padding: 0 24px; }
+      section { padding: 60px 24px; }
+      .hero { padding: 100px 24px 60px; }
+      .content-split { grid-template-columns: 1fr; }
+      .content-split img { height: 320px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .fade-in {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <a href="index.html" class="logo">
+      <img src="logo.png" alt="Easy Tiling Logo" class="logo-img">
+      <div class="logo-text"><span>Easy</span> Tiling</div>
+    </a>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <div class="nav-dropdown">
+        <a href="#">Services</a>
+        <div class="dropdown">
+          <a href="residential-tiling.html">Residential Tiling</a>
+          <a href="commercial-tiling.html">Commercial Tiling</a>
+          <a href="waterproofing-solutions.html">Waterproofing Solutions</a>
+          <a href="underfloor-heating.html">Underfloor Heating</a>
+          <a href="custom-design-and-installation.html">Custom Design &amp; Installation</a>
+          <a href="expert-consultation-and-advice.html">Expert Consultation &amp; Advice</a>
+          <a href="bathroom-tiling.html">Bathroom Tiling</a>
+          <a href="floor-tiling.html">Floor Tiling</a>
+          <a href="outdoor-tiling.html">Outdoor Tiling</a>
+          <a href="kitchen-splashback.html">Kitchen Splashback</a>
+        </div>
+      </div>
+      <a href="projects.html">Projects</a>
+      <div class="nav-dropdown">
+        <a href="#">About</a>
+        <div class="dropdown">
+          <a href="about.html">About</a>
+          <a href="testimonials.html">Testimonials</a>
+          <a href="tile-supply.html">Tile Supply</a>
+          <a href="careers.html">Careers</a>
+        </div>
+      </div>
+      <a href="blogs.html">Blogs</a>
+      <a href="contact.html" class="contact-btn">Contact</a>
+    </nav>
+    <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Home</a>
+    <a href="residential-tiling.html" class="sub-link">Residential Tiling</a>
+    <a href="commercial-tiling.html" class="sub-link">Commercial Tiling</a>
+    <a href="waterproofing-solutions.html" class="sub-link">Waterproofing Solutions</a>
+    <a href="underfloor-heating.html" class="sub-link">Underfloor Heating</a>
+    <a href="bathroom-tiling.html" class="sub-link">Bathroom Tiling</a>
+    <a href="floor-tiling.html" class="sub-link">Floor Tiling</a>
+    <a href="outdoor-tiling.html" class="sub-link">Outdoor Tiling</a>
+    <a href="kitchen-splashback.html" class="sub-link">Kitchen Splashback</a>
+    <a href="projects.html">Projects</a>
+    <a href="about.html">About</a>
+    <a href="testimonials.html">Testimonials</a>
+    <a href="tile-supply.html">Tile Supply</a>
+    <a href="careers.html">Careers</a>
+    <a href="blogs.html">Blogs</a>
+    <a href="contact.html">Contact</a>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content fade-in">
+      <h1>Family-Ready <span>Spaces</span> Built to Last</h1>
+      <p style="color: var(--white); font-size: 18px; margin-bottom: 30px; opacity: 0.9;">Quality made simple for your Auckland home. Stress-free residential tiling that combines beauty with daily durability.</p>
+      <a href="contact.html" class="hero-cta">Book a Consultation</a>
+    </div>
+  </section>
+
+  <!-- INTRO -->
+  <section class="section-white">
+    <div class="container">
+      <div class="content-split">
+        <div class="content-text fade-in">
+          <h2 class="section-title">Quality Made Simple</h2>
+          <p>Your home is where life happens. At Easy Tiling, we specialize in creating <strong>Family-Ready Spaces</strong> that are as practical as they are beautiful. From spills in the kitchen to steam in the bathroom, our tiling solutions are engineered for real-life use.</p>
+          <p>We take the stress out of home renovations by providing clear communication and a reliable timeline. Our team respects your space, maintaining a clean workspace and ensuring a professional finish that adds long-term value to your property.</p>
+          <ul>
+            <li>Expert layout planning for small and large rooms.</li>
+            <li>Selection of durable, slip-resistant materials.</li>
+            <li>Precision installation with a focus on hygiene.</li>
+            <li>Full cleanup after every project.</li>
+          </ul>
+        </div>
+        <img src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=800&q=80" alt="Beautiful family kitchen tiling" class="fade-in">
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section class="section-light">
+    <div class="container">
+      <h2 class="section-title center fade-in">Why Choose Our Residential Services?</h2>
+      <div class="content-split" style="margin-top: 50px;">
+        <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=800&q=80" alt="Professional bathroom finish" class="fade-in">
+        <div class="content-text fade-in">
+          <p>We understand that inviting tradespeople into your home requires trust. Easy Tiling is committed to being an approachable and professional partner for your project.</p>
+          <p>Whether you’re updating a kitchen splashback or tiling an entire new build, we bring the same level of care and technical expertise. We focus on "Invisible Protection" (waterproofing) to ensure your investment is safe from moisture damage for years to come.</p>
+          <p>Experience the difference of a tiling company that prioritizes your family's needs and your home's integrity.</p>
+          <a href="contact.html" class="hero-cta" style="margin-top: 20px;">Get a Quote</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+          <img src="logo.png" alt="Easy Tiling Logo" style="height: 40px; width: auto; object-fit: contain;">
+          <span class="logo-text" style="font-family:var(--font-heading); font-size: 20px;"><span style="color:var(--gold)">Easy</span> Tiling</span>
+        </div>
+        <p style="opacity: 0.6; font-size: 14px; line-height: 1.7; margin-top: 8px;">Professional tiling solutions for Auckland properties. Precision craftsmanship with a focus on long-term value.</p>
+      </div>
+      <div>
+        <h4>Hours</h4>
+        <p style="opacity: 0.7; font-size: 14px; line-height: 2;">Monday – Friday<br>7am – 5pm</p>
+      </div>
+      <div>
+        <h4>Site Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="testimonials.html">Testimonials</a></li>
+          <li><a href="careers.html">Careers</a></li>
+          <li><a href="tile-supply.html">Tile Supply</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="privacy-policy.html">Privacy Policy</a></li>
+          <li><a href="blogs.html">Blogs</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Popular Links</h4>
+        <ul>
+          <li><a href="commercial-tiling.html">Commercial Tiling</a></li>
+          <li><a href="bathroom-tiling.html">Bathroom Tiling</a></li>
+          <li><a href="floor-tiling.html">Floor Tiling</a></li>
+          <li><a href="outdoor-tiling.html">Outdoor Tiling</a></li>
+          <li><a href="kitchen-splashback.html">Kitchen Splashback</a></li>
+          <li><a href="waterproofing-solutions.html">Waterproofing</a></li>
+          <li><a href="residential-tiling.html">Residential Tiling</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2025 Easy Tiling. All rights reserved.</span>
+      <span>easytiling.co.nz</span>
+    </div>
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById('mobileMenu').classList.toggle('active');
+    }
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>

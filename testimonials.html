@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Testimonials | Client Feedback | Easy Tiling Auckland</title>
+  <meta name="description" content="Read what our clients say about Easy Tiling. Professional, reliable, and approachable tiling services in Auckland. Quality made simple.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --primary: #1A1A1B;
+      --secondary: #252526;
+      --accent: #044A42;
+      --accent-hover: #033630;
+      --light: #f5f5f5;
+      --white: #ffffff;
+      --text: #1A1A1B;
+      --text-light: #4a4a4b;
+      --text-white: #e0e0e0;
+      --gold: #D4AF37;
+      --gold-hover: #b89425;
+      --font-heading: 'Playfair Display', Georgia, serif;
+      --font-body: 'Montserrat', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font-body); color: var(--text); line-height: 1.6; }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+
+    /* ===== HEADER / NAV ===== */
+    .header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      background: rgba(26,26,27,0.95); backdrop-filter: blur(10px);
+      padding: 0 40px; height: 80px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .logo { height: 50px; display: flex; align-items: center; gap: 12px; }
+    .logo-img { height: 44px; width: auto; object-fit: contain; }
+    .logo-text { color: var(--white); font-family: var(--font-heading); font-size: 22px; font-weight: 600; letter-spacing: 1px; }
+    .logo-text span { color: var(--gold); }
+
+    .nav { display: flex; align-items: center; gap: 8px; }
+    .nav a {
+      color: var(--text-white); font-size: 14px; font-weight: 500; padding: 8px 16px;
+      letter-spacing: 0.5px; text-transform: uppercase; transition: color 0.3s;
+    }
+    .nav a:hover { color: var(--gold); }
+    .nav-dropdown { position: relative; }
+    .nav-dropdown > a::after { content: ' \25BE'; font-size: 10px; }
+    .nav-dropdown .dropdown {
+      display: none; position: absolute; top: 100%; left: 0;
+      background: var(--primary); min-width: 240px; padding: 8px 0;
+      border-radius: 4px; box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+    }
+    .nav-dropdown:hover .dropdown { display: block; }
+    .dropdown a {
+      display: block; padding: 10px 20px !important; font-size: 13px !important;
+      text-transform: none !important; white-space: nowrap;
+    }
+    .dropdown a:hover { background: rgba(212,175,55,0.15); }
+    .nav .contact-btn {
+      background: var(--gold); color: var(--white) !important; padding: 10px 24px;
+      border-radius: 4px; font-weight: 600; transition: background 0.3s;
+    }
+    .nav .contact-btn:hover { background: var(--gold-hover); }
+
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px; cursor: pointer;
+      background: none; border: none; padding: 8px;
+    }
+    .hamburger span { width: 26px; height: 2px; background: var(--white); transition: 0.3s; }
+
+    /* ===== HERO ===== */
+    .hero {
+      position: relative; min-height: 40vh; display: flex; align-items: center;
+      background: linear-gradient(135deg, rgba(26,26,27,0.8), rgba(4,74,66,0.6)),
+        url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1920&q=80') center/cover no-repeat;
+      padding: 100px 60px 60px;
+    }
+    .hero h1 { font-family: var(--font-heading); font-size: clamp(32px, 4vw, 56px); color: var(--white); }
+    .hero h1 span { color: var(--gold); }
+
+    /* ===== TESTIMONIALS ===== */
+    section { padding: 80px 60px; }
+    .container { max-width: 1000px; margin: 0 auto; }
+    .testimonial-card {
+      background: var(--light); padding: 40px; border-radius: 8px; margin-bottom: 30px;
+      border-left: 4px solid var(--gold);
+    }
+    .testimonial-card p { font-style: italic; font-size: 18px; color: var(--text-light); margin-bottom: 20px; }
+    .testimonial-author { font-weight: 600; color: var(--primary); }
+    .testimonial-author span { display: block; font-weight: 400; font-size: 14px; opacity: 0.7; }
+
+    /* ===== FOOTER ===== */
+    .footer { background: var(--secondary); color: var(--text-white); padding: 60px 60px 30px; }
+    .footer-grid {
+      display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 40px; max-width: 1200px; margin: 0 auto;
+    }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); margin-top: 40px; padding-top: 24px; display: flex; justify-content: space-between; }
+
+    /* ===== MOBILE MENU ===== */
+    .mobile-menu { display: none; position: fixed; top: 80px; left: 0; right: 0; bottom: 0; background: var(--primary); padding: 40px; z-index: 999; }
+    .mobile-menu.active { display: block; }
+
+    @media (max-width: 960px) {
+      .nav { display: none; }
+      .hamburger { display: flex; }
+      section { padding: 60px 24px; }
+    }
+
+    .fade-in { opacity: 0; transform: translateY(20px); transition: 0.6s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <a href="index.html" class="logo">
+      <img src="logo.png" alt="Easy Tiling Logo" class="logo-img">
+      <div class="logo-text"><span>Easy</span> Tiling</div>
+    </a>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="projects.html">Projects</a>
+      <a href="about.html">About</a>
+      <a href="testimonials.html">Testimonials</a>
+      <a href="contact.html" class="contact-btn">Contact</a>
+    </nav>
+    <button class="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Home</a>
+    <a href="projects.html">Projects</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container fade-in">
+      <h1>What Our <span>Clients</span> Say</h1>
+    </div>
+  </section>
+
+  <!-- CONTENT -->
+  <section class="section-white">
+    <div class="container">
+      <div class="testimonial-card fade-in">
+        <p>"Easy Tiling made our bathroom renovation completely stress-free. From the first consultation, they were approachable and clear about the costs. The finish is absolutely perfect, and they left the house spotless every day."</p>
+        <div class="testimonial-author">Sarah & Mark <span>Residential Clients, Remuera</span></div>
+      </div>
+      <div class="testimonial-card fade-in">
+        <p>"We’ve worked with many tilers on our commercial projects, but Easy Tiling stands out for their reliability and professional communication. They adhered to our strict timelines and delivered a high-performance floor that looks fantastic."</p>
+        <div class="testimonial-author">James Wilson <span>Project Manager, Auckland CBD</span></div>
+      </div>
+      <div class="testimonial-card fade-in">
+        <p>"The team provided excellent advice on waterproofing for our outdoor patio. It’s rare to find tradespeople who value technical excellence as much as aesthetic results. Quality made simple indeed."</p>
+        <div class="testimonial-author">Elena Rodriguez <span>Homeowner, Takapuna</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="logo-text" style="color:var(--white); font-size: 20px;"><span style="color:var(--gold)">Easy</span> Tiling</span>
+        <p style="opacity: 0.6; font-size: 14px;">Reliable tiling services across Auckland.</p>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p style="opacity: 0.7; font-size: 14px;">info@easytiling.co.nz</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2025 Easy Tiling. All rights reserved.</span>
+    </div>
+  </footer>
+
+  <script>
+    function toggleMenu() { document.getElementById('mobileMenu').classList.toggle('active'); }
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>

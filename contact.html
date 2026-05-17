@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | Get a Quote | Easy Tiling Auckland</title>
+  <meta name="description" content="Contact Easy Tiling today for professional tiling services in Auckland. Approachable experts, clear communication, and quality made simple.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --primary: #1A1A1B;
+      --secondary: #252526;
+      --accent: #044A42;
+      --accent-hover: #033630;
+      --light: #f5f5f5;
+      --white: #ffffff;
+      --text: #1A1A1B;
+      --text-light: #4a4a4b;
+      --text-white: #e0e0e0;
+      --gold: #D4AF37;
+      --gold-hover: #b89425;
+      --font-heading: 'Playfair Display', Georgia, serif;
+      --font-body: 'Montserrat', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font-body); color: var(--text); line-height: 1.6; }
+    a { text-decoration: none; color: inherit; }
+
+    /* ===== HEADER / NAV ===== */
+    .header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      background: rgba(26,26,27,0.95); backdrop-filter: blur(10px);
+      padding: 0 40px; height: 80px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .logo { height: 50px; display: flex; align-items: center; gap: 12px; }
+    .logo-text { color: var(--white); font-family: var(--font-heading); font-size: 22px; font-weight: 600; }
+    .logo-text span { color: var(--gold); }
+
+    .nav { display: flex; align-items: center; gap: 8px; }
+    .nav a { color: var(--text-white); font-size: 14px; font-weight: 500; padding: 8px 16px; transition: color 0.3s; }
+    .nav a:hover { color: var(--gold); }
+    .nav .contact-btn { background: var(--gold); color: var(--white) !important; padding: 10px 24px; border-radius: 4px; }
+
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; }
+    .hamburger span { width: 26px; height: 2px; background: var(--white); }
+
+    /* ===== HERO ===== */
+    .hero {
+      position: relative; min-height: 40vh; display: flex; align-items: center;
+      background: linear-gradient(135deg, rgba(26,26,27,0.85), rgba(4,74,66,0.7)),
+        url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1920&q=80') center/cover no-repeat;
+      padding: 100px 60px 60px;
+    }
+    .hero h1 { font-family: var(--font-heading); font-size: clamp(32px, 4vw, 56px); color: var(--white); }
+    .hero h1 span { color: var(--gold); }
+
+    /* ===== CONTACT CONTENT ===== */
+    section { padding: 80px 60px; }
+    .container { max-width: 1200px; margin: 0 auto; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 60px; }
+    .contact-info h2 { font-family: var(--font-heading); font-size: 28px; margin-bottom: 24px; }
+    .contact-info p { color: var(--text-light); margin-bottom: 30px; }
+    .contact-details { list-style: none; }
+    .contact-details li { margin-bottom: 20px; font-size: 18px; color: var(--primary); }
+    .contact-details span { display: block; font-size: 14px; opacity: 0.7; text-transform: uppercase; }
+
+    .contact-form { background: var(--light); padding: 40px; border-radius: 8px; }
+    .form-group { margin-bottom: 20px; }
+    .form-group label { display: block; margin-bottom: 8px; font-weight: 500; font-size: 14px; }
+    .form-group input, .form-group textarea {
+      width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 4px; font-family: inherit;
+    }
+    .submit-btn {
+      background: var(--gold); color: var(--white); padding: 14px 32px; border: none;
+      border-radius: 4px; font-weight: 600; cursor: pointer; transition: 0.3s;
+    }
+    .submit-btn:hover { background: var(--gold-hover); }
+
+    /* ===== FOOTER ===== */
+    .footer { background: var(--secondary); color: var(--text-white); padding: 60px 60px 30px; }
+    .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 40px; }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); margin-top: 40px; padding-top: 24px; display: flex; justify-content: space-between; }
+
+    /* ===== MOBILE MENU ===== */
+    .mobile-menu { display: none; position: fixed; top: 80px; left: 0; right: 0; bottom: 0; background: var(--primary); padding: 40px; z-index: 999; }
+    .mobile-menu.active { display: block; }
+
+    @media (max-width: 960px) {
+      .nav { display: none; }
+      .hamburger { display: flex; }
+      .contact-grid { grid-template-columns: 1fr; }
+      section { padding: 60px 24px; }
+    }
+
+    .fade-in { opacity: 0; transform: translateY(20px); transition: 0.6s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <a href="index.html" class="logo">
+      <img src="logo.png" alt="Easy Tiling Logo" style="height: 44px;">
+      <div class="logo-text"><span>Easy</span> Tiling</div>
+    </a>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="projects.html">Projects</a>
+      <a href="contact.html" class="contact-btn">Contact</a>
+    </nav>
+    <button class="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Home</a>
+    <a href="projects.html">Projects</a>
+    <a href="contact.html">Contact</a>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container fade-in">
+      <h1>Start Your <span>Project</span> Today</h1>
+    </div>
+  </section>
+
+  <!-- CONTENT -->
+  <section class="section-white">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info fade-in">
+          <h2>Get in Touch</h2>
+          <p>Ready to discuss your tiling requirements? Our approachable team is here to help make your project stress-free and professional.</p>
+          <ul class="contact-details">
+            <li><span>Phone</span> 021 234 5678</li>
+            <li><span>Email</span> info@easytiling.co.nz</li>
+            <li><span>Location</span> Auckland, New Zealand</li>
+          </ul>
+        </div>
+        <div class="contact-form fade-in">
+          <form action="#">
+            <div class="form-group">
+              <label for="name">Full Name</label>
+              <input type="text" id="name" required>
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" required>
+            </div>
+            <div class="form-group">
+              <label for="service">Service Required</label>
+              <input type="text" id="service" placeholder="e.g. Bathroom Tiling">
+            </div>
+            <div class="form-group">
+              <label for="message">Your Message</label>
+              <textarea id="message" rows="5" required></textarea>
+            </div>
+            <button type="submit" class="submit-btn">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="logo-text" style="color:var(--white); font-size: 20px;"><span style="color:var(--gold)">Easy</span> Tiling</span>
+        <p style="opacity: 0.6; font-size: 14px;">Professional tiling solutions for Auckland properties.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2025 Easy Tiling. All rights reserved.</span>
+    </div>
+  </footer>
+
+  <script>
+    function toggleMenu() { document.getElementById('mobileMenu').classList.toggle('active'); }
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
